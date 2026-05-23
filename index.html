@@ -1,0 +1,95 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <body>
+        <table border="">
+            <tr>
+                <td colspan="4">
+                    <input type="text" id="inputbox" value="0"/>
+                </td>    
+            </tr>
+            <tr>
+                <td class="digitBotton" onclick="digitBntPressed(7)">7</td>
+                <td class="digitBotton" onclick="digitBntPressed(8)">8</td>
+                <td class="digitBotton" onclick="digitBntPressed(9)">9</td>
+                <td class="operatorBotton" onclick="operatorBntPressed('*')">*</td>
+            </tr>
+            <tr>
+                <td class="digitBotton" onclick="digitBntPressed(4)">4</td>
+                <td class="digitBotton" onclick="digitBntPressed(5)">5</td>
+                <td class="digitBotton" onclick="digitBntPressed(6)">6</td>
+                <td class="operatorBotton" onclick="operatorBntPressed('-')">-</td>
+            </tr>
+            <tr>
+                <td class="digitBotton" onclick="digitBntPressed(1)">1</td>
+                <td class="digitBotton" onclick="digitBntPressed(2)">2</td>
+                <td class="digitBotton" onclick="digitBntPressed(3)">3</td>
+                <td class="operatorBotton" onclick="operatorBntPressed('+')">+</td>
+            </tr>
+            <tr>
+                <td class="digitBotton" onclick="digitBntPressed(0)" colspan="2">0</td>
+                
+                <td class="ACBotton" onclick="bntACPressed()">AC</td>
+                <td class="operatorBotton" onclick="operatorBntPressed('/')">/</td>
+            </tr>
+            <tr>
+                <td colspan="4" class="operatorBotton" onclick="equalsBntPressed()">=</td>
+            </tr>
+        
+        </table>
+        
+        <script>
+            var newline = true // this make all you type to appear in a new libe
+            var value1;
+            var currentOperator;
+            
+             //Event handler for when any digit botton is presses
+            function digitBntPressed(bottom){
+                if (newline){
+                    document.getElementById("inputbox").value = bottom;
+                    newline = false;
+                } else{
+                var currentvalue = document.getElementById("inputbox").value;
+                document.getElementById("inputbox").value = currentvalue + bottom;
+            }  
+        }
+            // Event handler for when any the AC botton is presses
+            function bntACPressed(){
+                document.getElementById("inputbox").value = "0";
+                newline = true;
+            }
+             // Event handler for when any an operator botton is presses
+            function operatorBntPressed(operator){
+                currentOperator = operator;
+                value1 =parseInt(document.getElementById("inputbox").value);
+                newline = true;
+            }
+            // Event hanler for the equals to
+            function equalsBntPressed(){
+                var value2 = parseInt (document.getElementById("inputbox").value);
+                var fibaltotal;
+                
+                switch(currentOperator){
+                    case "+":
+                        fibaltotal = value1 + value2;
+                        break;
+                    case "-":
+                        fibaltotal = value1 - value2;
+                        break;
+                    case "/":
+                        fibaltotal = value1 / value2;
+                        break;
+                    case "*":
+                        fibaltotal = value1 * value2;
+                        break;
+                }
+                document.getElementById("inputbox").value = fibaltotal;
+                value1 = 0;
+                newline = true;
+            }
+        </script>
+                
+    </body>
+</html>
